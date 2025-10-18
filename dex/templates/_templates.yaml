@@ -1,0 +1,16 @@
+{{ define "lables" }}
+app.kubernetes.io/part-of: {{ .Release.Name }}
+app: "{{ .Chart.Name }}"
+env: "{{ .Release.Namespace }}"
+release: "{{ .Release.Name }}"
+version: "{{ .Chart.Version }}"
+{{ end }}
+{{ define "annotations" }}
+argocd.argoproj.io/tracking-id: "{{ .Chart.Name }}{{ .Release.Name }}:{{ .Release.Namespace }}:{{ uuidv4 }}"
+{{ end }}
+{{ define "annotations.secret" }}
+sealedsecrets.bitnami.com/cluster-wide: "true"
+sealedsecrets.bitnami.com/managed: "true"
+sealedsecrets.bitnami.com/patch: "true"
+sealedsecrets.bitnami.com/skip-set-owner-references: "true"
+{{ end }}

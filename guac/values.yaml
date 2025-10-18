@@ -1,0 +1,20 @@
+replicas: 1
+environment: remote
+#dnsPolicy: ClusterFirstWithHostNet
+#dnsConfig:
+#  nameservers:
+#    - 8.8.8.8
+
+app:
+# proxy:
+#   http_proxy: ""
+#   https_proxy: ""
+#   ftp_proxy: ""
+#   no_proxy: ""
+#   def_no_proxy: "localhost,127.0.0.1,::1,10.42.0.0/16,10.43.0.0/16"
+
+# hosts:
+#   - ip: 127.0.0.1
+#     names:
+#       - localhost
+

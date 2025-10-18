@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: "{{ .Chart.Name }}-{{ .Values.environment }}-{{ .Release.Name }}-dex-config"
+  namespace: "{{ .Release.Namespace }}"
+  labels:
+{{ include "lables" . | trim | indent 4 }}
+  annotations:
+{{ include "annotations" . | trim | indent 4 }}
+immutable: true
+data:
+  dex.conf: |
+    connectors:
+    - type: github
+      id: github
+      name: GitHub
+      config:
+        clientID: $GITHUB_CLIENT_ID
+        clientSecret: $GITHUB_CLIENT_SECRET
+        redirectURI: {{ .Values.dex.redirect }}
+        useLoginAsID: false
+

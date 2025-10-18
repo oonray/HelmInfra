@@ -1,0 +1,39 @@
+#DEX
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{ .Chart.Name }}-{{ .Values.environment }}-{{ .Release.Name }}"
+  namespace: {{ .Release.Namespace }}
+  labels:
+{{ include "lables" . | trim | indent 4 }}
+  annotations:
+{{ include "annotations" . | trim | indent 4 }}
+spec:
+  revisionHistoryLimit: 3
+  replicas: {{ .Values.replicas | default 1 }}
+  selector:
+    matchLabels:
+{{ include "lables" . | trim | indent 6 }}
+  template:
+    metadata:
+      labels:
+{{ include "lables" . | trim | indent 8 }}
+    spec:
+      hostname: "{{ .Chart.Name }}-{{ .Values.environment }}-{{ .Release.Name }}"
+      dnsPolicy: "{{ .Values.dnsPolicy }}"
+      {{ if hasKey .Values "dnsConfig" }}
+      dnsConfig:
+        {{ toYaml .Values.dnsConfig | trim | indent 10 }}
+      {{ end }}
+{{ if hasKey .Values "hosts" }}
+      hostAliases:
+{{- range $host := .Values.app.hosts }}
+{{- with $host }}
+            - ip: {{ .ip }}
+              hostnames:
+              {{ toYaml .names | trim | indent 16 }}
+{{- end }}
+{{- end }}
+{{- end }}
+      volumes:
+      containers:
